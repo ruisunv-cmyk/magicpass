@@ -4,646 +4,531 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050510">
-<title>AETHER — A Place Beyond</title>
-
+<title>Make a Wish ✨</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
 
-:root {
-  --bg: #050510;
-  --white: #f3f1ff;
-  --muted: #9290ad;
-  --accent: #b9a4ff;
-}
+*{margin:0;padding:0;box-sizing:border-box}
 
-* { margin:0; padding:0; box-sizing:border-box; }
-
-html { scroll-behavior:smooth; }
-
-body {
-  background:var(--bg);
-  color:var(--white);
-  font-family:'Manrope',sans-serif;
+body{
+  min-height:100vh;
+  background:radial-gradient(ellipse at 50% 45%,#30204d 0%,#151027 45%,#090815 100%);
+  color:white;
+  font-family:'DM Sans',sans-serif;
   overflow-x:hidden;
-  cursor:crosshair;
+  overflow-y:auto;
 }
 
-canvas {
+#stars{
   position:fixed;
   inset:0;
-  width:100%;
-  height:100%;
-  z-index:0;
   pointer-events:none;
 }
 
-.noise {
-  position:fixed;
-  inset:0;
-  z-index:2;
-  pointer-events:none;
-  opacity:.035;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
-}
-
-.cursor-glow {
-  position:fixed;
-  width:400px;
-  height:400px;
+.star{
+  position:absolute;
+  background:white;
   border-radius:50%;
-  background:radial-gradient(circle,rgba(135,104,255,.12),transparent 70%);
-  transform:translate(-50%,-50%);
-  pointer-events:none;
-  z-index:1;
-  transition:opacity .3s;
+  animation:twinkle 3s infinite alternate;
 }
 
-nav {
-  position:fixed;
-  top:0;
-  width:100%;
-  padding:30px 7%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  z-index:10;
-  backdrop-filter:blur(12px);
+@keyframes twinkle{
+  from{opacity:.15;transform:scale(.7)}
+  to{opacity:.9;transform:scale(1.2)}
 }
 
-.logo {
-  font-size:17px;
-  letter-spacing:7px;
-  font-weight:700;
-}
-
-.logo span { color:#a995ff; }
-
-.nav-right {
-  display:flex;
-  gap:30px;
-  align-items:center;
-}
-
-.nav-right a {
-  color:var(--muted);
-  font-size:10px;
-  text-decoration:none;
-  letter-spacing:2px;
-  transition:.3s;
-}
-
-.nav-right a:hover { color:white; }
-
-.status {
-  display:flex;
-  align-items:center;
-  gap:8px;
-  font-family:'DM Mono',monospace;
-  font-size:9px;
-  color:#aaa6c2;
-  letter-spacing:1px;
-}
-
-.dot {
-  width:6px;
-  height:6px;
-  background:#8cddc0;
-  border-radius:50%;
-  box-shadow:0 0 12px #8cddc0;
-}
-
-.hero {
-  position:relative;
+.container{
   min-height:100vh;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
   text-align:center;
-  z-index:3;
-  padding:120px 20px 80px;
-}
-
-.eyebrow {
-  font-family:'DM Mono',monospace;
-  font-size:10px;
-  letter-spacing:5px;
-  color:#b6a5ff;
-  margin-bottom:30px;
-  animation:fadeUp 1s ease both;
-}
-
-h1 {
-  font-size:clamp(65px,12vw,155px);
-  font-weight:300;
-  letter-spacing:-9px;
-  line-height:.9;
-  background:linear-gradient(120deg,#fff 15%,#b9a5ff 45%,#7b8dff 70%,#fff 95%);
-  background-size:200% auto;
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  animation:shine 8s linear infinite,fadeUp 1.2s ease both;
-}
-
-@keyframes shine {
-  to { background-position:200% center; }
-}
-
-.subtitle {
-  max-width:460px;
-  color:#aaa7c1;
-  font-size:14px;
-  line-height:2;
-  margin-top:35px;
-  font-weight:300;
-  animation:fadeUp 1.5s ease both;
-}
-
-.hero-actions {
-  display:flex;
-  gap:15px;
-  margin-top:45px;
-  animation:fadeUp 1.8s ease both;
-}
-
-.btn {
-  border:1px solid rgba(255,255,255,.2);
-  padding:16px 27px;
-  color:white;
-  text-decoration:none;
-  font-size:10px;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  transition:.4s;
-  background:rgba(255,255,255,.03);
-  cursor:pointer;
-  font-family:inherit;
-}
-
-.btn:hover {
-  background:#b5a2ff;
-  color:#090816;
-  border-color:#b5a2ff;
-  box-shadow:0 0 35px #9274ff55;
-  transform:translateY(-3px);
-}
-
-.btn.primary {
-  background:#b4a0ff;
-  color:#080714;
-  border-color:#b4a0ff;
-}
-
-.btn.primary:hover { background:white; }
-
-.scroll-hint {
-  position:absolute;
-  bottom:35px;
-  font-family:'DM Mono',monospace;
-  font-size:9px;
-  letter-spacing:3px;
-  color:#77738f;
-  animation:pulse 2s infinite;
-}
-
-@keyframes pulse { 50% { opacity:.35; } }
-
-@keyframes fadeUp {
-  from { opacity:0; transform:translateY(25px); }
-  to { opacity:1; transform:translateY(0); }
-}
-
-/* EXPERIENCE SECTION */
-
-.explore {
+  padding:45px 20px;
   position:relative;
-  z-index:3;
-  padding:110px 8%;
-}
-
-.section-label {
-  color:#a995ff;
-  font-family:'DM Mono',monospace;
-  font-size:10px;
-  letter-spacing:4px;
-  margin-bottom:20px;
-}
-
-.section-title {
-  font-size:clamp(35px,6vw,65px);
-  font-weight:300;
-  letter-spacing:-3px;
-  margin-bottom:65px;
-}
-
-.cards {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-}
-
-.card {
-  position:relative;
-  height:350px;
-  overflow:hidden;
-  border:1px solid rgba(255,255,255,.1);
-  background:#0b0a1c;
-  cursor:pointer;
-  transition:.5s;
-}
-
-.card:hover {
-  transform:translateY(-10px);
-  border-color:#9c83ff;
-  box-shadow:0 20px 70px #7760ff20;
-}
-
-.art {
-  position:absolute;
-  inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-}
-
-.art::after {
-  content:'';
-  position:absolute;
-  inset:0;
-  background:linear-gradient(transparent 40%,#080714 100%);
-}
-
-.orb {
-  width:170px;
-  height:170px;
-  border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#fff,#a18aff 20%,#4c319a 55%,#100d35 80%);
-  box-shadow:0 0 60px #9770ff80,0 0 120px #7148ff40;
-  animation:float 6s ease-in-out infinite;
-}
-
-.card:nth-child(2) .orb {
-  background:radial-gradient(circle at 35% 30%,#fff,#7ae4de 20%,#236e8e 55%,#07172d 80%);
-  box-shadow:0 0 60px #55d9d080;
-  width:190px;
-  height:190px;
-  animation-duration:8s;
-}
-
-.card:nth-child(3) .orb {
-  background:radial-gradient(circle at 35% 30%,#fff,#ffc18a 20%,#b34b75 55%,#30102c 80%);
-  box-shadow:0 0 60px #ff8e9d80;
-  width:150px;
-  height:150px;
-  animation-duration:5s;
-}
-
-@keyframes float {
-  0%,100% { transform:translateY(0) rotate(0deg) scale(1); }
-  50% { transform:translateY(-22px) rotate(12deg) scale(1.06); }
-}
-
-.card-info {
-  position:absolute;
-  bottom:25px;
-  left:25px;
   z-index:2;
 }
 
-.card-info small {
-  color:#b6a5ff;
-  font-family:'DM Mono',monospace;
+.top-label{
+  font-size:10px;
+  letter-spacing:5px;
+  color:#d2b7ff;
+  margin-bottom:24px;
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,8vw,78px);
+  font-weight:500;
+  line-height:1.1;
+  background:linear-gradient(120deg,#fff,#f4c9e9,#d6b5ff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.subtitle{
+  color:#c4b8d6;
+  font-size:14px;
+  margin-top:17px;
+  line-height:1.8;
+}
+
+.cake-area{
+  position:relative;
+  width:320px;
+  height:350px;
+  margin:35px auto 15px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+}
+
+.cake{
+  position:relative;
+  width:260px;
+  height:160px;
+  margin-bottom:25px;
+  filter:drop-shadow(0 20px 35px #0008);
+}
+
+.plate{
+  position:absolute;
+  bottom:-10px;
+  left:-18px;
+  width:296px;
+  height:22px;
+  background:linear-gradient(90deg,#c8b5df,#fff,#9e87ba);
+  border-radius:50%;
+  box-shadow:0 8px 20px #0008;
+}
+
+.layer{
+  position:absolute;
+  left:0;
+  width:260px;
+  border-radius:12px 12px 17px 17px;
+}
+
+.bottom{
+  bottom:0;
+  height:90px;
+  background:linear-gradient(90deg,#9a4779,#e8a1bd,#a94c83);
+  border-bottom:9px solid #87416f;
+}
+
+.top{
+  bottom:75px;
+  height:75px;
+  background:linear-gradient(90deg,#f5c9d9,#fff0ee,#e9a9c7);
+  border-radius:14px 14px 10px 10px;
+}
+
+.icing{
+  position:absolute;
+  top:72px;
+  left:0;
+  width:260px;
+  height:23px;
+  background:#fff0e9;
+  border-radius:50%;
+  z-index:3;
+}
+
+.drip{
+  position:absolute;
+  top:82px;
+  width:13px;
+  height:28px;
+  background:#fff0e9;
+  border-radius:0 0 10px 10px;
+  z-index:3;
+}
+
+.drip:nth-child(2){left:35px;height:25px}
+.drip:nth-child(3){left:90px;height:35px}
+.drip:nth-child(4){left:160px;height:27px}
+.drip:nth-child(5){left:220px;height:32px}
+
+.candle{
+  position:absolute;
+  bottom:151px;
+  width:12px;
+  height:58px;
+  border-radius:4px;
+  background:repeating-linear-gradient(135deg,#fff 0 6px,#c9a7fa 6px 12px);
+  z-index:5;
+}
+
+.c1{left:63px}
+.c2{left:124px;height:70px;bottom:151px}
+.c3{left:185px}
+
+.flame{
+  position:absolute;
+  top:-25px;
+  left:1px;
+  width:11px;
+  height:23px;
+  background:radial-gradient(ellipse at 50% 70%,#fff8c5 0%,#ffce62 40%,#ff7b40 75%,transparent 100%);
+  border-radius:50% 50% 45% 45%;
+  transform-origin:50% 90%;
+  animation:flicker .5s infinite alternate;
+  filter:drop-shadow(0 0 9px #ffb84d);
+}
+
+@keyframes flicker{
+  0%{transform:rotate(-7deg) scaleY(1)}
+  100%{transform:rotate(7deg) scaleY(1.13)}
+}
+
+.smoke{
+  position:absolute;
+  top:-34px;
+  left:1px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#d4d0db;
+  opacity:0;
+  filter:blur(4px);
+}
+
+.blown .flame{display:none}
+.blown .smoke{
+  animation:smoke 2s ease-out forwards;
+}
+
+@keyframes smoke{
+  0%{opacity:.7;transform:translateY(0) scale(.5)}
+  100%{opacity:0;transform:translateY(-55px) scale(3)}
+}
+
+button{
+  border:1px solid #cbb2f0;
+  background:linear-gradient(135deg,#c5a6ee,#a47bd4);
+  color:#21152e;
+  padding:15px 28px;
+  border-radius:50px;
+  font-size:12px;
+  font-family:inherit;
+  letter-spacing:1px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+  box-shadow:0 5px 30px #b18bff30;
+}
+
+button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 35px #b18bff70;
+}
+
+button:disabled{
+  opacity:.5;
+  cursor:default;
+}
+
+.controls{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+
+.secondary{
+  background:transparent;
+  color:#e3d4f4;
+  border-color:#ffffff40;
+  box-shadow:none;
+}
+
+.instruction{
+  color:#b7a9ca;
+  font-size:11px;
+  letter-spacing:1px;
+  margin-top:24px;
+}
+
+.message{
+  opacity:0;
+  transform:translateY(20px);
+  transition:1.2s;
+  max-width:480px;
+  margin-top:30px;
+  pointer-events:none;
+}
+
+.message.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.message h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,5vw,43px);
+  color:#f7d7ef;
+  font-weight:500;
+  margin-bottom:14px;
+}
+
+.message p{
+  color:#d3c5e3;
+  font-size:13px;
+  line-height:2;
+}
+
+.footer{
+  margin-top:45px;
+  color:#887a9e;
   font-size:9px;
   letter-spacing:3px;
 }
 
-.card-info h3 {
-  font-size:24px;
-  font-weight:400;
-  margin-top:8px;
+#confetti{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:10;
 }
 
-.card-info p {
-  color:#aaa7c1;
-  font-size:11px;
-  margin-top:7px;
-}
-
-/* DISCOVERY */
-
-.discovery {
-  position:relative;
-  z-index:3;
-  padding:130px 20px;
-  text-align:center;
-  background:radial-gradient(ellipse at center,#181132 0%,transparent 65%);
-}
-
-.discovery h2 {
-  font-size:clamp(38px,7vw,80px);
-  font-weight:300;
-  letter-spacing:-4px;
-}
-
-.discovery p {
-  color:#aaa7c1;
-  font-size:13px;
-  margin:25px 0 35px;
-  line-height:2;
-}
-
-#discoveryResult {
-  min-height:30px;
-  margin-top:30px;
-  font-size:15px;
-  color:#c5b7ff;
-  letter-spacing:2px;
-}
-
-/* FOOTER */
-
-footer {
-  position:relative;
-  z-index:3;
-  padding:35px 8%;
-  border-top:1px solid #ffffff15;
-  display:flex;
-  justify-content:space-between;
-  color:#77738f;
-  font-family:'DM Mono',monospace;
-  font-size:9px;
-  letter-spacing:2px;
-}
-
-@media(max-width:800px) {
-  .cards { grid-template-columns:1fr; }
-  .card { height:320px; }
-  h1 { letter-spacing:-5px; }
-  .nav-right a { display:none; }
-  .explore { padding:80px 6%; }
-  footer { flex-direction:column; gap:15px; }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration:.01ms !important;
-    animation-iteration-count:1 !important;
-    scroll-behavior:auto !important;
-  }
+@media(max-width:480px){
+  .cake-area{transform:scale(.88);margin:20px auto 0}
+  .container{padding-top:55px}
 }
 </style>
 </head>
 
 <body>
+<div id="stars"></div>
+<canvas id="confetti"></canvas>
 
-<canvas id="universe"></canvas>
-<div class="noise"></div>
-<div class="cursor-glow" id="glow"></div>
+<main class="container">
 
-<nav>
-  <div class="logo">AETHER<span>.</span></div>
-  <div class="nav-right">
-    <a href="#explore">EXPERIENCES</a>
-    <a href="#discover">DISCOVER</a>
-    <div class="status"><span class="dot"></span> SYSTEM ONLINE</div>
-  </div>
-</nav>
+  <div class="top-label">A LITTLE SOMETHING FOR YOU ✦</div>
 
-<section class="hero">
-  <div class="eyebrow">AN EXPERIMENT IN WONDER</div>
-  <h1>Beyond<br>the known.</h1>
+  <h1>Happy Birthday,<br>Legend.</h1>
+
   <p class="subtitle">
-    A digital universe of things you cannot quite explain.
-    No destination. No expectations. Just curiosity.
+    Another trip around the sun.<br>
+    And somehow, you're still getting better.
   </p>
-  <div class="hero-actions">
-    <a href="#explore" class="btn primary">Enter the universe ↗</a>
-    <button class="btn" onclick="changeUniverse()">Change reality ✳</button>
-  </div>
-  <div class="scroll-hint">SCROLL TO WANDER ↓</div>
-</section>
 
-<section class="explore" id="explore">
-  <div class="section-label">01 / WORLDS TO EXPLORE</div>
-  <h2 class="section-title">Choose your universe.</h2>
+  <div class="cake-area">
+    <div class="cake" id="cake">
 
-  <div class="cards">
-    <div class="card" onclick="experience('COSMOS')">
-      <div class="art"><div class="orb"></div></div>
-      <div class="card-info">
-        <small>01 — THE INFINITE</small>
-        <h3>Cosmos</h3>
-        <p>Somewhere between here and infinity.</p>
+      <div class="plate"></div>
+
+      <div class="layer bottom"></div>
+      <div class="layer top"></div>
+      <div class="icing"></div>
+      <div class="drip"></div>
+      <div class="drip"></div>
+      <div class="drip"></div>
+      <div class="drip"></div>
+
+      <div class="candle c1">
+        <div class="flame"></div>
+        <div class="smoke"></div>
       </div>
-    </div>
 
-    <div class="card" onclick="experience('OCEAN')">
-      <div class="art"><div class="orb"></div></div>
-      <div class="card-info">
-        <small>02 — THE UNKNOWN</small>
-        <h3>Deep Blue</h3>
-        <p>Where silence becomes an ocean.</p>
+      <div class="candle c2">
+        <div class="flame"></div>
+        <div class="smoke"></div>
       </div>
-    </div>
 
-    <div class="card" onclick="experience('DREAM')">
-      <div class="art"><div class="orb"></div></div>
-      <div class="card-info">
-        <small>03 — THE UNREAL</small>
-        <h3>Dreamscape</h3>
-        <p>Reality is only one possibility.</p>
+      <div class="candle c3">
+        <div class="flame"></div>
+        <div class="smoke"></div>
       </div>
+
     </div>
   </div>
-</section>
 
-<section class="discovery" id="discover">
-  <div class="section-label">02 / RANDOM ACCESS</div>
-  <h2>Get beautifully lost.</h2>
-  <p>
-    Sometimes the best discoveries happen<br>
-    when you have absolutely no idea where you're going.
-  </p>
-  <button class="btn primary" onclick="randomDiscovery()">
-    Surprise me ↗
-  </button>
-  <div id="discoveryResult"></div>
-</section>
+  <div id="controls">
+    <button id="micButton" onclick="startMicrophone()">
+      🎤 Blow out the candles
+    </button>
 
-<footer>
-  <span>AETHER © 2026</span>
-  <span>MADE FOR THE CURIOUS.</span>
-  <span>THERE IS NO END.</span>
-</footer>
+    <div class="controls">
+      <button class="secondary" onclick="blowCandles()">
+        Or make a wish ✨
+      </button>
+    </div>
+
+    <div class="instruction" id="instruction">
+      Take a deep breath and blow into your microphone.
+    </div>
+  </div>
+
+  <div class="message" id="message">
+    <h2>Make a wish. ✨</h2>
+    <p>
+      May this next chapter bring you unexpected adventures,
+      unforgettable memories, good health and all the happiness
+      you deserve.<br><br>
+      Keep being you. The world needs more of that.
+    </p>
+  </div>
+
+  <div class="footer">MADE WITH A LITTLE MAGIC · EST. TODAY</div>
+
+</main>
 
 <script>
-/* PARTICLE UNIVERSE */
+// CREATE STARS
+const stars=document.getElementById('stars');
 
-const canvas = document.getElementById('universe');
-const ctx = canvas.getContext('2d');
-const glow = document.getElementById('glow');
-
-let width, height, particles = [];
-let mouse = {x:-1000,y:-1000};
-let hue = 255;
-let targetHue = 255;
-
-function resize() {
-  const dpr = Math.min(window.devicePixelRatio || 1,2);
-  width = window.innerWidth;
-  height = window.innerHeight;
-  canvas.width = width*dpr;
-  canvas.height = height*dpr;
-  canvas.style.width = width+'px';
-  canvas.style.height = height+'px';
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  createParticles();
+for(let i=0;i<110;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.width=(Math.random()*2+1)+'px';
+  s.style.height=s.style.width;
+  s.style.animationDelay=Math.random()*4+'s';
+  stars.appendChild(s);
 }
 
-class Particle {
-  constructor() { this.reset(true); }
+// MICROPHONE BLOW DETECTION
+let audioContext;
+let microphone;
+let analyser;
+let micStream;
+let blown=false;
+let animationFrame;
 
-  reset(initial=false) {
-    this.x = Math.random()*width;
-    this.y = initial ? Math.random()*height : height+10;
-    this.size = Math.random()*1.7+.3;
-    this.speed = Math.random()*.35+.08;
-    this.alpha = Math.random()*.65+.15;
-    this.phase = Math.random()*Math.PI*2;
+async function startMicrophone(){
+  if(blown)return;
+
+  const button=document.getElementById('micButton');
+  const instruction=document.getElementById('instruction');
+
+  try{
+    micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+    audioContext=new (window.AudioContext||window.webkitAudioContext)();
+    microphone=audioContext.createMediaStreamSource(micStream);
+    analyser=audioContext.createAnalyser();
+    analyser.fftSize=1024;
+    microphone.connect(analyser);
+
+    instruction.textContent="Microphone ready! Now blow! 💨";
+    button.textContent="🎤 Listening...";
+    button.disabled=true;
+
+    detectBlow();
+
+  }catch(error){
+    instruction.textContent="Microphone unavailable. Try the Make a wish button!";
+    button.textContent="🎤 Try again";
+    button.disabled=false;
   }
+}
 
-  update(time) {
-    this.y -= this.speed;
-    this.x += Math.sin(time*.0004+this.phase)*.25;
+function detectBlow(){
+  const data=new Uint8Array(analyser.fftSize);
 
-    const dx = this.x-mouse.x;
-    const dy = this.y-mouse.y;
-    const dist = Math.sqrt(dx*dx+dy*dy);
+  function listen(){
+    if(blown)return;
 
-    if(dist<110 && dist>0) {
-      this.x += dx/dist*1.2;
-      this.y += dy/dist*1.2;
+    analyser.getByteTimeDomainData(data);
+
+    let sum=0;
+    for(let i=0;i<data.length;i++){
+      const value=(data[i]-128)/128;
+      sum+=value*value;
     }
 
-    if(this.y < -10) this.reset();
+    const volume=Math.sqrt(sum/data.length);
+
+    if(volume>0.14){
+      blowCandles();
+      return;
+    }
+
+    animationFrame=requestAnimationFrame(listen);
   }
 
-  draw() {
-    ctx.beginPath();
-    ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
-    ctx.fillStyle = `hsla(${hue},85%,80%,${this.alpha})`;
-    ctx.shadowBlur = 12;
-    ctx.shadowColor = `hsl(${hue},90%,70%)`;
-    ctx.fill();
-    ctx.shadowBlur = 0;
-  }
+  listen();
 }
 
-function createParticles() {
-  particles = [];
-  const count = Math.min(Math.floor(width*height/5000),450);
-  for(let i=0;i<count;i++) particles.push(new Particle());
-}
+// EXTINGUISH CANDLES
+function blowCandles(){
+  if(blown)return;
+  blown=true;
 
-function animate(time) {
-  ctx.clearRect(0,0,width,height);
+  cancelAnimationFrame(animationFrame);
 
-  hue += (targetHue-hue)*.015;
-
-  const gradient = ctx.createRadialGradient(
-    width*.5,height*.4,0,width*.5,height*.4,width*.75
-  );
-  gradient.addColorStop(0,`hsla(${hue},60%,30%,.13)`);
-  gradient.addColorStop(1,'transparent');
-
-  ctx.fillStyle=gradient;
-  ctx.fillRect(0,0,width,height);
-
-  particles.forEach(p=>{
-    p.update(time);
-    p.draw();
+  document.querySelectorAll('.candle').forEach((c,i)=>{
+    setTimeout(()=>c.classList.add('blown'),i*180);
   });
 
-  requestAnimationFrame(animate);
-}
+  document.getElementById('instruction').textContent="Wish successfully sent to the universe. ✨";
+  document.getElementById('micButton').style.display='none';
 
-window.addEventListener('resize',resize);
-
-window.addEventListener('mousemove',e=>{
-  mouse.x=e.clientX;
-  mouse.y=e.clientY;
-  glow.style.left=e.clientX+'px';
-  glow.style.top=e.clientY+'px';
-});
-
-window.addEventListener('mouseout',e=>{
-  if(!e.relatedTarget) {
-    mouse.x=-1000;
-    mouse.y=-1000;
+  if(micStream){
+    micStream.getTracks().forEach(track=>track.stop());
   }
-});
 
-resize();
-requestAnimationFrame(animate);
-
-/* CHANGE THE UNIVERSE */
-
-function changeUniverse() {
-  const colors=[190,220,255,285,320,350,40,160];
-  targetHue=colors[Math.floor(Math.random()*colors.length)];
-}
-
-/* DISCOVER SOMETHING */
-
-const discoveries=[
-  "Somewhere, a star is being born.",
-  "The universe has no obligation to make sense.",
-  "You are made of ancient stardust.",
-  "There are more possible chess games than atoms in the observable universe.",
-  "The ocean holds worlds we have never seen.",
-  "Light from distant galaxies began travelling before humanity existed.",
-  "Somewhere in the world, someone is seeing the sunset for the first time.",
-  "What if the impossible is simply undiscovered?",
-  "Every moment is a universe that will never happen again.",
-  "You have never experienced this exact moment before.",
-  "There are places on Earth where no human has ever stood.",
-  "The night sky is a window into the past."
-];
-
-function randomDiscovery() {
-  const result=document.getElementById('discoveryResult');
-  const item=discoveries[Math.floor(Math.random()*discoveries.length)];
-  result.style.opacity=0;
+  if(audioContext)audioContext.close();
 
   setTimeout(()=>{
-    result.textContent=item;
-    result.style.transition='opacity .8s';
-    result.style.opacity=1;
-  },300);
-
-  changeUniverse();
+    document.getElementById('controls').style.display='none';
+    document.getElementById('message').classList.add('show');
+    launchConfetti();
+  },800);
 }
 
-/* INTERACTIVE WORLDS */
+// CONFETTI
+function launchConfetti(){
+  const canvas=document.getElementById('confetti');
+  const ctx=canvas.getContext('2d');
 
-function experience(world) {
-  const settings={
-    COSMOS:{hue:255,text:"You have entered the infinite."},
-    OCEAN:{hue:190,text:"Welcome to the deep blue."},
-    DREAM:{hue:335,text:"Welcome to another reality."}
-  };
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
 
-  targetHue=settings[world].hue;
-  document.getElementById('discoveryResult').textContent=settings[world].text;
+  const colors=['#e8b8ff','#ffc7dc','#fff0ad','#a8e6cf','#c3b4ff'];
+  const pieces=[];
 
-  document.getElementById('discover').scrollIntoView({
-    behavior:'smooth'
-  });
+  for(let i=0;i<180;i++){
+    pieces.push({
+      x:Math.random()*canvas.width,
+      y:-Math.random()*canvas.height,
+      size:Math.random()*7+3,
+      speed:Math.random()*4+2,
+      rotation:Math.random()*360,
+      color:colors[Math.floor(Math.random()*colors.length)]
+    });
+  }
+
+  let frame=0;
+
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    pieces.forEach(p=>{
+      p.y+=p.speed;
+      p.x+=Math.sin(p.y*.02)*1.5;
+      p.rotation+=3;
+
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rotation*Math.PI/180);
+      ctx.fillStyle=p.color;
+      ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.6);
+      ctx.restore();
+    });
+
+    frame++;
+    if(frame<240)requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+
+  draw();
 }
 </script>
-
 </body>
 </html>
