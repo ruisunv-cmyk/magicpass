@@ -1,579 +1,649 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Magic Pass Hike Planner | Swiss Alps Trail Guide</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            background: linear-gradient(135deg, #eef4e6 0%, #dde5d4 100%);
-            font-family: 'Inter', sans-serif;
-            color: #1e3a2f;
-            line-height: 1.5;
-        }
-        .header {
-            background: rgba(255, 253, 245, 0.96);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid #cbdcc2;
-            padding: 1.2rem 2rem;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        .header-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .logo-icon {
-            background: linear-gradient(145deg, #2c7a4a, #1f5e3a);
-            width: 48px;
-            height: 48px;
-            border-radius: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 26px;
-            box-shadow: 0 6px 14px rgba(28, 78, 48, 0.25);
-        }
-        .logo-text {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 28px;
-            font-weight: 700;
-            color: #1f543b;
-        }
-        .logo-text span {
-            font-size: 12px;
-            font-family: 'Inter', sans-serif;
-            font-weight: 400;
-            color: #628a6b;
-            display: block;
-            letter-spacing: 0.5px;
-        }
-        .badge-magic {
-            background: #d8a24a;
-            color: #2d3e2b;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 4px 12px;
-            border-radius: 40px;
-            margin-left: 12px;
-        }
-        .nav-tabs {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .nav-tab {
-            padding: 8px 24px;
-            border: none;
-            background: transparent;
-            font-weight: 600;
-            font-size: 14px;
-            cursor: pointer;
-            border-radius: 40px;
-            color: #446a50;
-            transition: 0.2s;
-        }
-        .nav-tab.active {
-            background: #2c7a4a;
-            color: white;
-            box-shadow: 0 2px 8px rgba(44, 122, 74, 0.3);
-        }
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-        .hero {
-            background: linear-gradient(105deg, #264e39 0%, #397e58 100%);
-            border-radius: 2rem;
-            padding: 2.5rem;
-            margin-bottom: 2rem;
-            color: white;
-            box-shadow: 0 12px 28px rgba(0,0,0,0.1);
-        }
-        .hero h1 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 3rem;
-            font-weight: 600;
-        }
-        .hero p {
-            font-size: 1rem;
-            opacity: 0.9;
-            max-width: 650px;
-            margin-top: 0.5rem;
-        }
-        .hero-stats {
-            display: flex;
-            gap: 1.8rem;
-            margin-top: 1.8rem;
-            flex-wrap: wrap;
-        }
-        .hero-stat {
-            background: rgba(255,255,245,0.15);
-            backdrop-filter: blur(4px);
-            padding: 0.8rem 1.5rem;
-            border-radius: 3rem;
-        }
-        .filter-bar {
-            background: white;
-            border-radius: 2rem;
-            padding: 1rem 1.5rem;
-            margin-bottom: 2rem;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            box-shadow: 0 6px 14px rgba(0,0,0,0.03);
-        }
-        .filter-group {
-            display: flex;
-            gap: 0.6rem;
-            flex-wrap: wrap;
-        }
-        .filter-chip {
-            background: #eef3ea;
-            border: none;
-            padding: 0.5rem 1.2rem;
-            border-radius: 2rem;
-            font-size: 0.8rem;
-            font-weight: 500;
-            cursor: pointer;
-            color: #2b5a42;
-            transition: 0.2s;
-        }
-        .filter-chip.active {
-            background: #2c7a4a;
-            color: white;
-        }
-        .search-box {
-            display: flex;
-            align-items: center;
-            background: #f5f7f2;
-            border-radius: 2rem;
-            padding: 0.3rem 0.3rem 0.3rem 1rem;
-        }
-        .search-box input {
-            border: none;
-            background: transparent;
-            padding: 0.5rem;
-            font-size: 0.85rem;
-            width: 180px;
-            outline: none;
-        }
-        .stations-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-        .station-card {
-            background: rgba(255, 253, 245, 0.95);
-            backdrop-filter: blur(4px);
-            border-radius: 1.8rem;
-            padding: 1.4rem;
-            transition: transform 0.2s, box-shadow 0.2s;
-            border: 1px solid #deeada;
-            cursor: pointer;
-        }
-        .station-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15);
-            background: white;
-        }
-        .station-name {
-            font-size: 1.35rem;
-            font-weight: 700;
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 0.5rem;
-        }
-        .region-badge {
-            font-size: 0.7rem;
-            background: #e2e9dc;
-            padding: 0.2rem 0.8rem;
-            border-radius: 2rem;
-            color: #336b4c;
-        }
-        .status {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 0.2rem 0.8rem;
-            border-radius: 20px;
-            margin: 0.5rem 0;
-        }
-        .status.open { background: #c8e6d9; color: #1c673f; }
-        .status.closed { background: #f0e2db; color: #b55437; }
-        .trail-stats {
-            display: flex;
-            gap: 1rem;
-            margin-top: 0.8rem;
-            font-size: 0.8rem;
-            color: #4f6e58;
-        }
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(30, 40, 28, 0.85);
-            backdrop-filter: blur(8px);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-        }
-        .modal.active { display: flex; }
-        .modal-content {
-            background: #fffef7;
-            border-radius: 2rem;
-            max-width: 600px;
-            width: 90%;
-            max-height: 85vh;
-            overflow-y: auto;
-            padding: 2rem;
-        }
-        .page { display: none; }
-        .page.active { display: block; }
-        .footer { text-align: center; padding: 2rem 0 1rem; font-size: 0.75rem; color: #56855e; border-top: 1px solid #cfdfc7; margin-top: 1rem; }
-        @media (max-width: 700px) {
-            .container { padding: 1rem; }
-            .hero h1 { font-size: 2rem; }
-            .stations-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050510">
+<title>AETHER — A Place Beyond</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #050510;
+  --white: #f3f1ff;
+  --muted: #9290ad;
+  --accent: #b9a4ff;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Manrope',sans-serif;
+  overflow-x:hidden;
+  cursor:crosshair;
+}
+
+canvas {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  pointer-events:none;
+}
+
+.noise {
+  position:fixed;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+.cursor-glow {
+  position:fixed;
+  width:400px;
+  height:400px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(135,104,255,.12),transparent 70%);
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  z-index:1;
+  transition:opacity .3s;
+}
+
+nav {
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:30px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:10;
+  backdrop-filter:blur(12px);
+}
+
+.logo {
+  font-size:17px;
+  letter-spacing:7px;
+  font-weight:700;
+}
+
+.logo span { color:#a995ff; }
+
+.nav-right {
+  display:flex;
+  gap:30px;
+  align-items:center;
+}
+
+.nav-right a {
+  color:var(--muted);
+  font-size:10px;
+  text-decoration:none;
+  letter-spacing:2px;
+  transition:.3s;
+}
+
+.nav-right a:hover { color:white; }
+
+.status {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:'DM Mono',monospace;
+  font-size:9px;
+  color:#aaa6c2;
+  letter-spacing:1px;
+}
+
+.dot {
+  width:6px;
+  height:6px;
+  background:#8cddc0;
+  border-radius:50%;
+  box-shadow:0 0 12px #8cddc0;
+}
+
+.hero {
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  z-index:3;
+  padding:120px 20px 80px;
+}
+
+.eyebrow {
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  letter-spacing:5px;
+  color:#b6a5ff;
+  margin-bottom:30px;
+  animation:fadeUp 1s ease both;
+}
+
+h1 {
+  font-size:clamp(65px,12vw,155px);
+  font-weight:300;
+  letter-spacing:-9px;
+  line-height:.9;
+  background:linear-gradient(120deg,#fff 15%,#b9a5ff 45%,#7b8dff 70%,#fff 95%);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:shine 8s linear infinite,fadeUp 1.2s ease both;
+}
+
+@keyframes shine {
+  to { background-position:200% center; }
+}
+
+.subtitle {
+  max-width:460px;
+  color:#aaa7c1;
+  font-size:14px;
+  line-height:2;
+  margin-top:35px;
+  font-weight:300;
+  animation:fadeUp 1.5s ease both;
+}
+
+.hero-actions {
+  display:flex;
+  gap:15px;
+  margin-top:45px;
+  animation:fadeUp 1.8s ease both;
+}
+
+.btn {
+  border:1px solid rgba(255,255,255,.2);
+  padding:16px 27px;
+  color:white;
+  text-decoration:none;
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  transition:.4s;
+  background:rgba(255,255,255,.03);
+  cursor:pointer;
+  font-family:inherit;
+}
+
+.btn:hover {
+  background:#b5a2ff;
+  color:#090816;
+  border-color:#b5a2ff;
+  box-shadow:0 0 35px #9274ff55;
+  transform:translateY(-3px);
+}
+
+.btn.primary {
+  background:#b4a0ff;
+  color:#080714;
+  border-color:#b4a0ff;
+}
+
+.btn.primary:hover { background:white; }
+
+.scroll-hint {
+  position:absolute;
+  bottom:35px;
+  font-family:'DM Mono',monospace;
+  font-size:9px;
+  letter-spacing:3px;
+  color:#77738f;
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse { 50% { opacity:.35; } }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(25px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* EXPERIENCE SECTION */
+
+.explore {
+  position:relative;
+  z-index:3;
+  padding:110px 8%;
+}
+
+.section-label {
+  color:#a995ff;
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  letter-spacing:4px;
+  margin-bottom:20px;
+}
+
+.section-title {
+  font-size:clamp(35px,6vw,65px);
+  font-weight:300;
+  letter-spacing:-3px;
+  margin-bottom:65px;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.card {
+  position:relative;
+  height:350px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.1);
+  background:#0b0a1c;
+  cursor:pointer;
+  transition:.5s;
+}
+
+.card:hover {
+  transform:translateY(-10px);
+  border-color:#9c83ff;
+  box-shadow:0 20px 70px #7760ff20;
+}
+
+.art {
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.art::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(transparent 40%,#080714 100%);
+}
+
+.orb {
+  width:170px;
+  height:170px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#a18aff 20%,#4c319a 55%,#100d35 80%);
+  box-shadow:0 0 60px #9770ff80,0 0 120px #7148ff40;
+  animation:float 6s ease-in-out infinite;
+}
+
+.card:nth-child(2) .orb {
+  background:radial-gradient(circle at 35% 30%,#fff,#7ae4de 20%,#236e8e 55%,#07172d 80%);
+  box-shadow:0 0 60px #55d9d080;
+  width:190px;
+  height:190px;
+  animation-duration:8s;
+}
+
+.card:nth-child(3) .orb {
+  background:radial-gradient(circle at 35% 30%,#fff,#ffc18a 20%,#b34b75 55%,#30102c 80%);
+  box-shadow:0 0 60px #ff8e9d80;
+  width:150px;
+  height:150px;
+  animation-duration:5s;
+}
+
+@keyframes float {
+  0%,100% { transform:translateY(0) rotate(0deg) scale(1); }
+  50% { transform:translateY(-22px) rotate(12deg) scale(1.06); }
+}
+
+.card-info {
+  position:absolute;
+  bottom:25px;
+  left:25px;
+  z-index:2;
+}
+
+.card-info small {
+  color:#b6a5ff;
+  font-family:'DM Mono',monospace;
+  font-size:9px;
+  letter-spacing:3px;
+}
+
+.card-info h3 {
+  font-size:24px;
+  font-weight:400;
+  margin-top:8px;
+}
+
+.card-info p {
+  color:#aaa7c1;
+  font-size:11px;
+  margin-top:7px;
+}
+
+/* DISCOVERY */
+
+.discovery {
+  position:relative;
+  z-index:3;
+  padding:130px 20px;
+  text-align:center;
+  background:radial-gradient(ellipse at center,#181132 0%,transparent 65%);
+}
+
+.discovery h2 {
+  font-size:clamp(38px,7vw,80px);
+  font-weight:300;
+  letter-spacing:-4px;
+}
+
+.discovery p {
+  color:#aaa7c1;
+  font-size:13px;
+  margin:25px 0 35px;
+  line-height:2;
+}
+
+#discoveryResult {
+  min-height:30px;
+  margin-top:30px;
+  font-size:15px;
+  color:#c5b7ff;
+  letter-spacing:2px;
+}
+
+/* FOOTER */
+
+footer {
+  position:relative;
+  z-index:3;
+  padding:35px 8%;
+  border-top:1px solid #ffffff15;
+  display:flex;
+  justify-content:space-between;
+  color:#77738f;
+  font-family:'DM Mono',monospace;
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+@media(max-width:800px) {
+  .cards { grid-template-columns:1fr; }
+  .card { height:320px; }
+  h1 { letter-spacing:-5px; }
+  .nav-right a { display:none; }
+  .explore { padding:80px 6%; }
+  footer { flex-direction:column; gap:15px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    scroll-behavior:auto !important;
+  }
+}
+</style>
 </head>
+
 <body>
-<div class="header">
-    <div class="header-content">
-        <div class="logo">
-            <div class="logo-icon">🏔️</div>
-            <div class="logo-text">MAGIC PASS HIKE <span>swiss alps trail planner</span></div>
-            <div class="badge-magic">⛰️ 100+ destinations</div>
-        </div>
-        <div class="nav-tabs">
-            <button class="nav-tab active" data-page="map">🗺️ Explorer</button>
-            <button class="nav-tab" data-page="planner">📋 My Planner</button>
-            <button class="nav-tab" data-page="stats">📊 Stats</button>
-        </div>
-    </div>
-</div>
 
-<div class="container">
-    <!-- EXPLORER PAGE (stations) -->
-    <div id="mapPage" class="page active">
-        <div class="hero">
-            <h1><i class="fas fa-map-marked-alt"></i> Magic Pass hikes</h1>
-            <p>Over 100 cable cars & mountain railways included. Plan your next alpine adventure with real opening dates, trail km, and status.</p>
-            <div class="hero-stats">
-                <div class="hero-stat"><i class="fas fa-mountain"></i> <span id="totalStations">0</span> stations</div>
-                <div class="hero-stat"><i class="fas fa-tree"></i> <span id="openNow">0</span> open now</div>
-                <div class="hero-stat"><i class="fas fa-route"></i> <span id="totalKmStat">0</span> km trails</div>
-            </div>
-        </div>
-        
-        <div class="filter-bar">
-            <div class="filter-group" id="regionFilters">
-                <button class="filter-chip active" data-region="all">All regions</button>
-                <button class="filter-chip" data-region="Bern">Bern</button>
-                <button class="filter-chip" data-region="Wallis">Wallis</button>
-                <button class="filter-chip" data-region="Waadt">Waadt</button>
-                <button class="filter-chip" data-region="Freiburg">Freiburg</button>
-                <button class="filter-chip" data-region="Neuenburg">Neuenburg</button>
-                <button class="filter-chip" data-region="Solothurn">Solothurn</button>
-                <button class="filter-chip" data-region="Frankreich">Frankreich</button>
-                <button class="filter-chip" data-region="Italien">Italien</button>
-            </div>
-            <div class="search-box">
-                <i class="fas fa-search" style="color:#8aa77d;"></i>
-                <input type="text" id="stationSearch" placeholder="Search destination...">
-            </div>
-        </div>
+<canvas id="universe"></canvas>
+<div class="noise"></div>
+<div class="cursor-glow" id="glow"></div>
 
-        <div class="stations-grid" id="stationsGrid"></div>
+<nav>
+  <div class="logo">AETHER<span>.</span></div>
+  <div class="nav-right">
+    <a href="#explore">EXPERIENCES</a>
+    <a href="#discover">DISCOVER</a>
+    <div class="status"><span class="dot"></span> SYSTEM ONLINE</div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="eyebrow">AN EXPERIMENT IN WONDER</div>
+  <h1>Beyond<br>the known.</h1>
+  <p class="subtitle">
+    A digital universe of things you cannot quite explain.
+    No destination. No expectations. Just curiosity.
+  </p>
+  <div class="hero-actions">
+    <a href="#explore" class="btn primary">Enter the universe ↗</a>
+    <button class="btn" onclick="changeUniverse()">Change reality ✳</button>
+  </div>
+  <div class="scroll-hint">SCROLL TO WANDER ↓</div>
+</section>
+
+<section class="explore" id="explore">
+  <div class="section-label">01 / WORLDS TO EXPLORE</div>
+  <h2 class="section-title">Choose your universe.</h2>
+
+  <div class="cards">
+    <div class="card" onclick="experience('COSMOS')">
+      <div class="art"><div class="orb"></div></div>
+      <div class="card-info">
+        <small>01 — THE INFINITE</small>
+        <h3>Cosmos</h3>
+        <p>Somewhere between here and infinity.</p>
+      </div>
     </div>
 
-    <!-- PLANNER PAGE (user's saved hikes) -->
-    <div id="plannerPage" class="page">
-        <div class="card" style="background:white; border-radius:2rem; padding:1.8rem; margin-bottom:1.5rem;">
-            <h2><i class="fas fa-hiking"></i> My hiking wishlist</h2>
-            <p>Click the <i class="far fa-bookmark"></i> on any station to add or remove.</p>
-            <div id="plannerList" style="margin-top:1.5rem;"></div>
-            <div class="data-buttons" style="display:flex; gap:1rem; margin-top:1.5rem;">
-                <button class="filter-chip" onclick="exportPlanner()"><i class="fas fa-download"></i> Export backup</button>
-                <button class="filter-chip" onclick="document.getElementById('plannerImport').click()"><i class="fas fa-upload"></i> Restore backup</button>
-                <input type="file" id="plannerImport" style="display:none" accept=".json" onchange="importPlanner(this)">
-            </div>
-        </div>
+    <div class="card" onclick="experience('OCEAN')">
+      <div class="art"><div class="orb"></div></div>
+      <div class="card-info">
+        <small>02 — THE UNKNOWN</small>
+        <h3>Deep Blue</h3>
+        <p>Where silence becomes an ocean.</p>
+      </div>
     </div>
 
-    <!-- STATS PAGE -->
-    <div id="statsPage" class="page">
-        <div class="card" style="background:white; border-radius:2rem; padding:1.8rem;">
-            <h2><i class="fas fa-chart-simple"></i> Your hiking stats</h2>
-            <canvas id="statsChart" style="max-height: 300px; margin: 1.5rem 0;"></canvas>
-            <div id="statsSummary"></div>
-        </div>
+    <div class="card" onclick="experience('DREAM')">
+      <div class="art"><div class="orb"></div></div>
+      <div class="card-info">
+        <small>03 — THE UNREAL</small>
+        <h3>Dreamscape</h3>
+        <p>Reality is only one possibility.</p>
+      </div>
     </div>
-</div>
+  </div>
+</section>
 
-<div class="footer">
-    <i class="fas fa-mountain-sun"></i> Magic Pass | data based on official summer 2026 stations — plan your swiss alps journey
-</div>
+<section class="discovery" id="discover">
+  <div class="section-label">02 / RANDOM ACCESS</div>
+  <h2>Get beautifully lost.</h2>
+  <p>
+    Sometimes the best discoveries happen<br>
+    when you have absolutely no idea where you're going.
+  </p>
+  <button class="btn primary" onclick="randomDiscovery()">
+    Surprise me ↗
+  </button>
+  <div id="discoveryResult"></div>
+</section>
 
-<!-- Modal for station detail -->
-<div id="stationModal" class="modal">
-    <div class="modal-content">
-        <h2 id="modalName" style="color:#2c6e49; margin-bottom:0.5rem;"></h2>
-        <p><i class="fas fa-map-pin"></i> <span id="modalRegion"></span> &nbsp;|&nbsp; <span id="modalStatus" class="status"></span></p>
-        <p><i class="fas fa-calendar-alt"></i> <span id="modalSchedule"></span></p>
-        <div style="display:flex; gap:1rem; margin:1rem 0;">
-            <div><i class="fas fa-road"></i> <span id="modalKm"></span> km trails</div>
-            <div><i class="fas fa-chair-lift"></i> <span id="modalLifts"></span> lifts open</div>
-        </div>
-        <p><i class="fas fa-info-circle"></i> Included in Magic Pass (summer 2026). Some stations have limited weekend operation – always check local timetable.</p>
-        <div class="modal-actions" style="margin-top:1.5rem; display:flex; gap:0.8rem;">
-            <button class="filter-chip" id="modalSaveBtn" onclick="toggleFromModal()"><i class="far fa-bookmark"></i> Save to planner</button>
-            <button class="filter-chip" onclick="closeModal()">Close</button>
-        </div>
-    </div>
-</div>
+<footer>
+  <span>AETHER © 2026</span>
+  <span>MADE FOR THE CURIOUS.</span>
+  <span>THERE IS NO END.</span>
+</footer>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script>
-    // ------- DATA imported from magicpass.ch (simplified, full list from URL) -------
-    const stationsData = [
-        { name: "Aeschiallmend", region: "Bern", status: "closed", trails_km: 12, lifts_open: 0, schedule: "Seasonal – closed now", lat: 46.755, lng: 7.835 },
-        { name: "Anzère", region: "Wallis", status: "closed", trails_km: 21, lifts_open: 0, schedule: "26.06 – 25.10.2026", lat: 46.295, lng: 7.391 },
-        { name: "Axalp", region: "Bern", status: "closed", trails_km: 15, lifts_open: 0, schedule: "Weekends 24.05 – 28.06, daily from 29.06", lat: 46.726, lng: 8.043 },
-        { name: "Balmberg", region: "Solothurn", status: "closed", trails_km: 5, lifts_open: 0, schedule: "Summer season", lat: 47.265, lng: 7.533 },
-        { name: "Beatenberg-Hohwald", region: "Bern", status: "closed", trails_km: 0, lifts_open: 0, schedule: "Summer 2026", lat: 46.697, lng: 7.793 },
-        { name: "Bergbahnen Gstaad", region: "Bern / Waadt", status: "closed", trails_km: 61, lifts_open: 8, schedule: "Multiple sections (Eggli, Videmanette, Wispile)", lat: 46.472, lng: 7.287 },
-        { name: "Bernex", region: "Frankreich", status: "closed", trails_km: 0, lifts_open: 0, schedule: "04.07 – 06.09.2026", lat: 46.369, lng: 6.677 },
-        { name: "Blatten-Belalp", region: "Wallis", status: "open", trails_km: 21, lifts_open: 3, schedule: "Open now", lat: 46.362, lng: 7.978 },
-        { name: "Bugnenets-Savagnières", region: "Neuenburg", status: "closed", trails_km: 30, lifts_open: 0, schedule: "Summer weekends", lat: 47.139, lng: 6.976 },
-        { name: "Bumbach Schangnau", region: "Bern", status: "closed", trails_km: 9, lifts_open: 0, schedule: "Opening May 2026", lat: 46.826, lng: 7.858 },
-        { name: "Charmey", region: "Freiburg", status: "closed", trails_km: 8, lifts_open: 2, schedule: "20.04 – 25.10.2026", lat: 46.613, lng: 7.164 },
-        { name: "Crêt-du-Puy", region: "Neuenburg", status: "closed", trails_km: 10, lifts_open: 0, schedule: "Summer 2026", lat: 47.028, lng: 6.755 },
-        { name: "Glacier 3000", region: "Waadt", status: "open", trails_km: 13, lifts_open: 2, schedule: "Magic Pass winter access 01.11–30.04", lat: 46.352, lng: 7.189 },
-        { name: "Grimentz-Zinal", region: "Wallis", status: "closed", trails_km: 47, lifts_open: 0, schedule: "27.06 – 25.10.2026", lat: 46.181, lng: 7.569 },
-        { name: "Klewenalp-Stockhütte", region: "Nidwalden", status: "closed", trails_km: 0, lifts_open: 0, schedule: "14.05 – 01.11.2026", lat: 46.957, lng: 8.458 },
-        { name: "Lauchernalp", region: "Wallis", status: "open", trails_km: 15, lifts_open: 2, schedule: "Weekends April – May, daily 30.05–08.11", lat: 46.382, lng: 7.773 },
-        { name: "Leukerbad (Torrent & Gemmi)", region: "Wallis", status: "closed", trails_km: 21, lifts_open: 0, schedule: "June – October", lat: 46.378, lng: 7.623 },
-        { name: "Les Diablerets", region: "Waadt", status: "closed", trails_km: 3, lifts_open: 0, schedule: "Summer", lat: 46.353, lng: 7.159 },
-        { name: "Meiringen-Hasliberg", region: "Bern", status: "closed", trails_km: 60, lifts_open: 0, schedule: "June – October", lat: 46.725, lng: 8.189 },
-        { name: "Moléson", region: "Freiburg", status: "open", trails_km: 9, lifts_open: 3, schedule: "03.04 – 01.11.2026", lat: 46.547, lng: 7.024 },
-        { name: "Niederhorn", region: "Bern", status: "open", trails_km: 9, lifts_open: 1, schedule: "Heartbeat Trail included", lat: 46.709, lng: 7.764 },
-        { name: "Saas-Fee", region: "Wallis", status: "closed", trails_km: 100, lifts_open: 0, schedule: "Multiple cable cars from June", lat: 46.108, lng: 7.928 },
-        { name: "Sörenberg", region: "Luzern", status: "closed", trails_km: 42, lifts_open: 0, schedule: "14.05 – 25.10.2026", lat: 46.822, lng: 8.028 },
-        { name: "Villars-Gryon", region: "Waadt", status: "closed", trails_km: 15, lifts_open: 6, schedule: "BVB railway included", lat: 46.309, lng: 7.059 }
-    ];
+/* PARTICLE UNIVERSE */
 
-    // user planner (my wishlist)
-    let myPlanner = JSON.parse(localStorage.getItem("magicpass_planner")) || [];
-    let currentRegion = "all";
-    let chart;
+const canvas = document.getElementById('universe');
+const ctx = canvas.getContext('2d');
+const glow = document.getElementById('glow');
 
-    function updateGlobalStats() {
-        document.getElementById("totalStations").innerText = stationsData.length;
-        const openNow = stationsData.filter(s => s.status === "open").length;
-        document.getElementById("openNow").innerText = openNow;
-        const totalKmAll = stationsData.reduce((acc, s) => acc + (s.trails_km || 0), 0);
-        document.getElementById("totalKmStat").innerText = totalKmAll;
+let width, height, particles = [];
+let mouse = {x:-1000,y:-1000};
+let hue = 255;
+let targetHue = 255;
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1,2);
+  width = window.innerWidth;
+  height = window.innerHeight;
+  canvas.width = width*dpr;
+  canvas.height = height*dpr;
+  canvas.style.width = width+'px';
+  canvas.style.height = height+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  createParticles();
+}
+
+class Particle {
+  constructor() { this.reset(true); }
+
+  reset(initial=false) {
+    this.x = Math.random()*width;
+    this.y = initial ? Math.random()*height : height+10;
+    this.size = Math.random()*1.7+.3;
+    this.speed = Math.random()*.35+.08;
+    this.alpha = Math.random()*.65+.15;
+    this.phase = Math.random()*Math.PI*2;
+  }
+
+  update(time) {
+    this.y -= this.speed;
+    this.x += Math.sin(time*.0004+this.phase)*.25;
+
+    const dx = this.x-mouse.x;
+    const dy = this.y-mouse.y;
+    const dist = Math.sqrt(dx*dx+dy*dy);
+
+    if(dist<110 && dist>0) {
+      this.x += dx/dist*1.2;
+      this.y += dy/dist*1.2;
     }
 
-    function renderStations() {
-        let filtered = stationsData;
-        if (currentRegion !== "all") filtered = filtered.filter(s => s.region === currentRegion || s.region.includes(currentRegion));
-        const search = document.getElementById("stationSearch").value.toLowerCase();
-        if (search) filtered = filtered.filter(s => s.name.toLowerCase().includes(search));
-        
-        const container = document.getElementById("stationsGrid");
-        container.innerHTML = filtered.map(station => `
-            <div class="station-card" onclick="openStationModal('${station.name}')">
-                <div class="station-name">
-                    ${station.name}
-                    <span class="region-badge">${station.region}</span>
-                </div>
-                <div class="status ${station.status === 'open' ? 'open' : 'closed'}">
-                    <i class="fas ${station.status === 'open' ? 'fa-check-circle' : 'fa-clock'}"></i> 
-                    ${station.status === 'open' ? 'Open now' : 'Seasonal / closed'}
-                </div>
-                <div class="trail-stats">
-                    <span><i class="fas fa-route"></i> ${station.trails_km} km</span>
-                    <span><i class="fas fa-chair-lift"></i> ${station.lifts_open} lifts</span>
-                    <span><i class="far fa-calendar-alt"></i> ${station.schedule.substring(0, 25)}</span>
-                </div>
-                <div style="margin-top:0.7rem; display:flex; justify-content:flex-end;">
-                    <i class="${myPlanner.includes(station.name) ? 'fas fa-bookmark' : 'far fa-bookmark'}" style="color:#d4af37; font-size:1.2rem;" onclick="event.stopPropagation(); togglePlanner('${station.name}')"></i>
-                </div>
-            </div>
-        `).join("");
-    }
+    if(this.y < -10) this.reset();
+  }
 
-    function togglePlanner(name) {
-        if (myPlanner.includes(name)) {
-            myPlanner = myPlanner.filter(n => n !== name);
-        } else {
-            myPlanner.push(name);
-        }
-        localStorage.setItem("magicpass_planner", JSON.stringify(myPlanner));
-        renderStations();
-        renderPlannerList();
-        updateStatsChart();
-    }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+    ctx.fillStyle = `hsla(${hue},85%,80%,${this.alpha})`;
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = `hsl(${hue},90%,70%)`;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+}
 
-    function toggleFromModal() {
-        const name = document.getElementById("modalName").innerText;
-        togglePlanner(name);
-        const btn = document.getElementById("modalSaveBtn");
-        if (myPlanner.includes(name)) {
-            btn.innerHTML = '<i class="fas fa-bookmark"></i> Saved to planner';
-            btn.style.background = "#e2e9dc";
-        } else {
-            btn.innerHTML = '<i class="far fa-bookmark"></i> Save to planner';
-        }
-    }
+function createParticles() {
+  particles = [];
+  const count = Math.min(Math.floor(width*height/5000),450);
+  for(let i=0;i<count;i++) particles.push(new Particle());
+}
 
-    function renderPlannerList() {
-        const container = document.getElementById("plannerList");
-        if (myPlanner.length === 0) {
-            container.innerHTML = `<p style="padding:1rem; background:#f1f6ec; border-radius:1.5rem;">✨ No hikes yet. Browse the Explorer tab and click the bookmark icon.</p>`;
-            return;
-        }
-        const plannerStations = stationsData.filter(s => myPlanner.includes(s.name));
-        container.innerHTML = plannerStations.map(s => `
-            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e4ecdd; padding:0.8rem 0;">
-                <div><strong>${s.name}</strong><br><small>${s.region} · ${s.trails_km}km · ${s.status === 'open' ? '🟢 open' : '🔸 planned'}</small></div>
-                <button class="filter-chip" onclick="togglePlanner('${s.name}')"><i class="fas fa-trash-alt"></i> remove</button>
-            </div>
-        `).join("");
-    }
+function animate(time) {
+  ctx.clearRect(0,0,width,height);
 
-    function updateStatsChart() {
-        const plannerStations = stationsData.filter(s => myPlanner.includes(s.name));
-        const regions = { "Bern":0, "Wallis":0, "Waadt":0, "Freiburg":0, "Others":0 };
-        plannerStations.forEach(s => {
-            if (regions[s.region] !== undefined) regions[s.region]++;
-            else regions["Others"]++;
-        });
-        const ctx = document.getElementById("statsChart").getContext("2d");
-        if(chart) chart.destroy();
-        chart = new Chart(ctx, {
-            type: 'bar',
-            data: { labels: Object.keys(regions), datasets: [{ label: 'Saved hikes by region', data: Object.values(regions), backgroundColor: '#3f8a62', borderRadius: 8 }] },
-            options: { responsive: true, maintainAspectRatio: true }
-        });
-        const totalKm = plannerStations.reduce((acc, s) => acc + (s.trails_km || 0), 0);
-        document.getElementById("statsSummary").innerHTML = `<div style="background:#e6f0e4; border-radius:1.5rem; padding:1rem; margin-top:1rem;"><i class="fas fa-shoe-prints"></i> ${plannerStations.length} destinations · ${totalKm} km of trails in your wishlist 🏔️</div>`;
-    }
+  hue += (targetHue-hue)*.015;
 
-    function openStationModal(name) {
-        const station = stationsData.find(s => s.name === name);
-        if(!station) return;
-        document.getElementById("modalName").innerText = station.name;
-        document.getElementById("modalRegion").innerText = station.region;
-        const statusText = station.status === 'open' ? '🟢 Open now' : '⛔ Seasonal / closed';
-        document.getElementById("modalStatus").innerHTML = statusText;
-        document.getElementById("modalSchedule").innerText = station.schedule;
-        document.getElementById("modalKm").innerText = station.trails_km;
-        document.getElementById("modalLifts").innerText = station.lifts_open;
-        const saveBtn = document.getElementById("modalSaveBtn");
-        if (myPlanner.includes(station.name)) saveBtn.innerHTML = '<i class="fas fa-bookmark"></i> Saved to planner';
-        else saveBtn.innerHTML = '<i class="far fa-bookmark"></i> Save to planner';
-        document.getElementById("stationModal").classList.add("active");
-    }
+  const gradient = ctx.createRadialGradient(
+    width*.5,height*.4,0,width*.5,height*.4,width*.75
+  );
+  gradient.addColorStop(0,`hsla(${hue},60%,30%,.13)`);
+  gradient.addColorStop(1,'transparent');
 
-    function closeModal() { document.getElementById("stationModal").classList.remove("active"); }
+  ctx.fillStyle=gradient;
+  ctx.fillRect(0,0,width,height);
 
-    function exportPlanner() {
-        const dataStr = JSON.stringify({ planner: myPlanner, version: "1.0" }, null, 2);
-        const blob = new Blob([dataStr], {type: "application/json"});
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `magicpass_planner_${new Date().toISOString().slice(0,10)}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-    }
+  particles.forEach(p=>{
+    p.update(time);
+    p.draw();
+  });
 
-    function importPlanner(input) {
-        const file = input.files[0];
-        if(!file) return;
-        const reader = new FileReader();
-        reader.onload = e => {
-            try {
-                const data = JSON.parse(e.target.result);
-                if(data.planner && Array.isArray(data.planner)) {
-                    myPlanner = data.planner;
-                    localStorage.setItem("magicpass_planner", JSON.stringify(myPlanner));
-                    renderStations();
-                    renderPlannerList();
-                    updateStatsChart();
-                    alert(`✅ imported ${myPlanner.length} destinations`);
-                } else alert("invalid format");
-            } catch(err) { alert("error reading file"); }
-            input.value = '';
-        };
-        reader.readAsText(file);
-    }
+  requestAnimationFrame(animate);
+}
 
-    function showPage(pageName) {
-        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-        document.getElementById(pageName + 'Page').classList.add('active');
-        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-        const activeBtn = Array.from(document.querySelectorAll('.nav-tab')).find(btn => btn.getAttribute('data-page') === pageName);
-        if(activeBtn) activeBtn.classList.add('active');
-        if(pageName === 'planner') renderPlannerList();
-        if(pageName === 'stats') updateStatsChart();
-    }
+window.addEventListener('resize',resize);
 
-    // event handlers
-    document.querySelectorAll("#regionFilters .filter-chip").forEach(btn => {
-        btn.addEventListener("click", () => {
-            document.querySelectorAll("#regionFilters .filter-chip").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-            currentRegion = btn.getAttribute("data-region");
-            renderStations();
-        });
-    });
-    document.getElementById("stationSearch").addEventListener("input", () => renderStations());
-    window.openStationModal = openStationModal; window.closeModal = closeModal;
-    window.togglePlanner = togglePlanner; window.toggleFromModal = toggleFromModal;
-    window.exportPlanner = exportPlanner; window.importPlanner = importPlanner;
-    window.showPage = showPage;
-    document.querySelectorAll('.nav-tab').forEach(btn => btn.onclick = () => showPage(btn.getAttribute('data-page')));
+window.addEventListener('mousemove',e=>{
+  mouse.x=e.clientX;
+  mouse.y=e.clientY;
+  glow.style.left=e.clientX+'px';
+  glow.style.top=e.clientY+'px';
+});
 
-    updateGlobalStats();
-    renderStations();
-    renderPlannerList();
-    updateStatsChart();
+window.addEventListener('mouseout',e=>{
+  if(!e.relatedTarget) {
+    mouse.x=-1000;
+    mouse.y=-1000;
+  }
+});
+
+resize();
+requestAnimationFrame(animate);
+
+/* CHANGE THE UNIVERSE */
+
+function changeUniverse() {
+  const colors=[190,220,255,285,320,350,40,160];
+  targetHue=colors[Math.floor(Math.random()*colors.length)];
+}
+
+/* DISCOVER SOMETHING */
+
+const discoveries=[
+  "Somewhere, a star is being born.",
+  "The universe has no obligation to make sense.",
+  "You are made of ancient stardust.",
+  "There are more possible chess games than atoms in the observable universe.",
+  "The ocean holds worlds we have never seen.",
+  "Light from distant galaxies began travelling before humanity existed.",
+  "Somewhere in the world, someone is seeing the sunset for the first time.",
+  "What if the impossible is simply undiscovered?",
+  "Every moment is a universe that will never happen again.",
+  "You have never experienced this exact moment before.",
+  "There are places on Earth where no human has ever stood.",
+  "The night sky is a window into the past."
+];
+
+function randomDiscovery() {
+  const result=document.getElementById('discoveryResult');
+  const item=discoveries[Math.floor(Math.random()*discoveries.length)];
+  result.style.opacity=0;
+
+  setTimeout(()=>{
+    result.textContent=item;
+    result.style.transition='opacity .8s';
+    result.style.opacity=1;
+  },300);
+
+  changeUniverse();
+}
+
+/* INTERACTIVE WORLDS */
+
+function experience(world) {
+  const settings={
+    COSMOS:{hue:255,text:"You have entered the infinite."},
+    OCEAN:{hue:190,text:"Welcome to the deep blue."},
+    DREAM:{hue:335,text:"Welcome to another reality."}
+  };
+
+  targetHue=settings[world].hue;
+  document.getElementById('discoveryResult').textContent=settings[world].text;
+
+  document.getElementById('discover').scrollIntoView({
+    behavior:'smooth'
+  });
+}
 </script>
+
 </body>
 </html>
